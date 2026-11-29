@@ -1,6 +1,10 @@
+# 三问如何运行
+
+仓库保留 `Question1`、`Question2`、`Question3` 三个独立目录；在相应目录里运行原有入口。根目录的 `main.py` 仍用于读取和查看公共输入。全周期班表与题间回放见 [复现说明](repro/README.md)。
+
 # 问题一 · 钢包吊运与共轨行车调度
 
-解压后进入 ladle 目录，使用 Python 3.10+。所有命令从该目录执行。
+进入 `Question1` 目录，使用 Python 3.10+。所有命令从该目录执行。
 
 ```bash
 python -m pip install -r requirements.txt
@@ -24,6 +28,8 @@ python -m runner.experiment_3_local
 | runner/ | 三个独立入口依次为规则基线、联合优化、局部 DP 对照。 |
 | tests/test_model.py | 文档手算、非法输入、轨道与容量边界、多车同时分配和算法交叉核验。 |
 
+全周期版本增加 `runner.plan_only_scenario_one`、`runner.day_lock_delivery` 和对应模型，保留原来的三个小算例。小算例的 `joint` 仍默认使用 HiGHS，也可选 `backend="cp_sat"`。两套日期参照的班表在 `Question1/data/day_lock_cases.zip`，详见复现说明。
+
 ## 接口与口径
 
 单位由调用方统一。示例一拍为一分钟，每车每拍移动一格。车辆编号从 0 开始。每个任务给定固定取放点与允许车号，可用不同边集限定车辆作业区。不同工位可以共享沿轨坐标，使用不同的资源名区分。窗前占位、固定工艺处理和连铸换中包均可作为 Problem.bookings 输入。处理位与接收位应分别命名，cast_bookings 的返回值须合入 bookings。固定 LF/RH 路线由调用方按工艺顺序拆段。渡车编号及对应坐标由场景给定。示例未读取生产表。
@@ -46,7 +52,7 @@ optimal 表示该搜索范围内两个目标都已证最优，feasible 表示有
 
 ## 运行
 
-解压后进入 `ladle_q2/`。Python 3.10 及以上可直接运行自带样本和测试，均只使用标准库。三个入口都从项目根目录通过模块方式启动。
+进入 `Question2`。Python 3.10 及以上可直接运行自带样本和测试，均只使用标准库。三个入口都从 `Question2` 通过模块方式启动。
 
 ```bash
 python -m unittest discover -s tests -v
@@ -131,6 +137,8 @@ python -m runner.experiment_3_motion --case holdout --world measured --output re
 # 问题三 · 钢包吊运故障恢复调度
 
 Python 3.10+，仅使用标准库。解压后在包含 model 和 runner 的目录运行。
+
+默认三个入口仍使用原求解器。要对照局部轨迹冲突剪枝，先在 `Question3` 安装 `requirements.txt`，再运行 `python -m runner.conflict_benchmark`。也可在调用 `recover` 时显式选择 `backend="conflict_cp"`。该后端保持原车号，当前仍无法接管在途行车或自动继承第一问的空车让路动作。
 
 ```bash
 python -m unittest discover -s tests -v

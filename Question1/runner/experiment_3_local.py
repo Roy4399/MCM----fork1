@@ -1,8 +1,8 @@
 from time import monotonic
-from Question1.model.example import example
-from Question1.model.baseline import baseline
+from model.example import example
+from model.baseline import baseline
 from model.dp import local
-from Question1.model.report import report
+from model.report import report
 
 
 # 作用：固定邻车轨迹，复核车 0 的顺序。输入：无。返回：无，输出改进前后指标。

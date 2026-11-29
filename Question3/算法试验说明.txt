@@ -1,0 +1,53 @@
+第三问 | CP-SAT 排程与局部轨迹冲突剪枝
+
+一、接入已有代码
+  基线取自 2026-11-28 的 MCM-----main.zip，Question3 原求解器和旧测试保留。
+  使用 Question3 作为当前目录：
+    python -m pip install -r requirements.txt
+    python -m unittest discover -s tests -v
+    python -m runner.conflict_benchmark --seconds 1 --repeats 3 --output results/conflict_benchmark.json
+  新后端：recover(case, updates, backend="conflict_cp", seconds=1)
+  不传 backend 仍走 legacy。因此原 runner 不会悄悄换算法。
+  本轮既不改 GitHub，也不改论文的 TeX。
+
+二、怎么排、怎么发现冲突
+  1. 沿用现有延误传播窗口，锁定窗外任务原起吊时刻。原工艺前驱、载重、工位停用
+     及容量约束照常保留。起吊仍在整数分钟上，空钩还可按实际行程贴着起吊点到达。
+  2. 固定原车号，由 CP-SAT 选同车任务顺序、起吊时间和空驶出发时间。默认每个
+     未锁任务最多挪一个名次。同车间隔包含空驶，工位模型按一位容量计算。
+  3. 使用原有加减速轨迹。合并邻车的运动折点，检查长度区间的两端和相对速度为
+     零的点。找到车距不足的时刻，提取足以确定这两台车在该时刻位置的一组
+     代码约束（对涉及运动段保留必要起吊或空驶取值；对驻车只保留必要的时间边界）。
+     把这些条件不能同时成立写回求解器。别的车、与这次冲突无关的任务仍可以变化。
+  4. 输出前用旧 safe 检查器重新检查全窗口。超时但未得到通过检查的班表只报超时。
+     旧求解器可继续用于需要换车、未知维修情景共同首单等原功能。
+
+三、如何读比较
+  旧程序：原 CPS 顺序枚举、起吊/出发选择，再检查安全。
+  整表剪枝：同一 CP-SAT 模型，发生冲突时只排除刚才测试的整张表。
+  局部剪枝：同一 CP-SAT 模型，排除导致两台车间距不足的局部条件组合。
+  7 个合成病例：原来的四个单车算例和五车五单算例，后者再串联成 10、15 单两例。
+  三种方法用同一输入和每次相同的 1 秒预算，各重复 3 次。比较用例的每项任务
+  都只有一台合格车，以免把是否允许换车混入对照。完整计时、剪枝条数和验收后
+  的最佳班表都在 results/conflict_benchmark.json。
+  score 沿用原项目：先比交付迟到，再比按输入就绪时刻计算的等待，再比移动、
+  改派及偏离原时刻。它不是实际断浇指标；未替换原代码的等待口径。
+  CP-SAT 的综合目标以整型表达，空驶时间取到百万分之一分钟；输出用原评分复算。
+  grid_objective_proven 只指当前固定车号、整数起吊、有限换序与该取整目标。
+  耗时是这台机器上的记录。短算例上求解器有额外开销；长窗口仍需真实计划验证。
+
+四、文献依据
+  Hooker, J. N. (2007). Planning and Scheduling by Logic-Based Benders Decomposition.
+  Operations Research, 55(3), 588–602. DOI: 10.1287/opre.1060.0371.
+  借用“主排程与可行性检查分开”的思路。
+
+  Avgerinos, I., Mourtos, I., Vatikiotis, S., & Zois, G. (2025).
+  One Benders cut to rule all schedules in the neighbourhood.
+  European Journal of Operational Research, 323(1), 62–85. DOI: 10.1016/j.ejor.2024.12.009.
+  参考“用一个限制排除一批候选”的方向。本项目的剪枝来自相邻车连续车距检查，
+  不是复刻论文的 4-OPT 邻域或求解模型。
+
+  Shin, W.-J., Yoon, S., & Kim, H.-J. (2026).
+  Monte Carlo tree search for the multi-crane scheduling problem with temporal constraints.
+  Flexible Services and Manufacturing Journal. DOI: 10.1007/s10696-026-09691-4.
+  同领域的近期备选方案。当前这次实现没有使用蒙特卡洛树搜索。

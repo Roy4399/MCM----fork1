@@ -1,6 +1,9 @@
 from steel_inputs import load_inputs
 
 
+# 作用：演示如何读取随包数据，并打印一个连浇批次的路线与时长。
+# 传入参数：无。
+# 返回值：None；示例信息输出到终端。
 def main() -> None:
     inputs = load_inputs()
     example = inputs.jobs_for_cast("CC3", "6C0776")

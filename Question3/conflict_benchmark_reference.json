@@ -1,0 +1,2527 @@
+{
+  "limit_seconds": 1.0,
+  "repeats": 3,
+  "rows": [
+    {
+      "case": "short",
+      "cranes": 1,
+      "jobs": 3,
+      "methods": {
+        "legacy": {
+          "valid": 3,
+          "best_score": [
+            0,
+            4,
+            0,
+            0,
+            20
+          ],
+          "median_seconds": 0.001149,
+          "runs": [
+            {
+              "seconds": 0.001149,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 0.001087,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 0.001215,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 0,
+              "end": 10,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 10,
+              "end": 20,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        },
+        "global": {
+          "valid": 3,
+          "best_score": [
+            0,
+            4,
+            0,
+            0,
+            20
+          ],
+          "median_seconds": 0.00371,
+          "runs": [
+            {
+              "seconds": 0.00715,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.00371,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.003504,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 0,
+              "end": 10,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 10,
+              "end": 20,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        },
+        "local": {
+          "valid": 3,
+          "best_score": [
+            0,
+            4,
+            0,
+            0,
+            20
+          ],
+          "median_seconds": 0.004191,
+          "runs": [
+            {
+              "seconds": 0.004191,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.003488,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.01146,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 0,
+              "end": 10,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 10,
+              "end": 20,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "long",
+      "cranes": 1,
+      "jobs": 3,
+      "methods": {
+        "legacy": {
+          "valid": 3,
+          "best_score": [
+            0,
+            2,
+            0,
+            0,
+            25
+          ],
+          "median_seconds": 0.000648,
+          "runs": [
+            {
+              "seconds": 0.000694,
+              "status": "feasible",
+              "score": [
+                0,
+                2,
+                0,
+                0,
+                25
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 0.000648,
+              "status": "feasible",
+              "score": [
+                0,
+                2,
+                0,
+                0,
+                25
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 0.000619,
+              "status": "feasible",
+              "score": [
+                0,
+                2,
+                0,
+                0,
+                25
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 0,
+              "end": 10,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 15,
+              "end": 25,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        },
+        "global": {
+          "valid": 3,
+          "best_score": [
+            0,
+            2,
+            0,
+            0,
+            25
+          ],
+          "median_seconds": 0.003151,
+          "runs": [
+            {
+              "seconds": 0.003151,
+              "status": "feasible",
+              "score": [
+                0,
+                2,
+                0,
+                0,
+                25
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.00339,
+              "status": "feasible",
+              "score": [
+                0,
+                2,
+                0,
+                0,
+                25
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.003104,
+              "status": "feasible",
+              "score": [
+                0,
+                2,
+                0,
+                0,
+                25
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 0,
+              "end": 10,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 15,
+              "end": 25,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        },
+        "local": {
+          "valid": 3,
+          "best_score": [
+            0,
+            2,
+            0,
+            0,
+            25
+          ],
+          "median_seconds": 0.003088,
+          "runs": [
+            {
+              "seconds": 0.00308,
+              "status": "feasible",
+              "score": [
+                0,
+                2,
+                0,
+                0,
+                25
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.003164,
+              "status": "feasible",
+              "score": [
+                0,
+                2,
+                0,
+                0,
+                25
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.003088,
+              "status": "feasible",
+              "score": [
+                0,
+                2,
+                0,
+                0,
+                25
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 0,
+              "end": 10,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 15,
+              "end": 25,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "short_slot",
+      "cranes": 1,
+      "jobs": 3,
+      "methods": {
+        "legacy": {
+          "valid": 3,
+          "best_score": [
+            0,
+            4,
+            0,
+            0,
+            20
+          ],
+          "median_seconds": 0.0025,
+          "runs": [
+            {
+              "seconds": 0.002556,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 0.0025,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 0.002397,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 0,
+              "end": 10,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 10,
+              "end": 15,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        },
+        "global": {
+          "valid": 3,
+          "best_score": [
+            0,
+            4,
+            0,
+            0,
+            20
+          ],
+          "median_seconds": 0.003482,
+          "runs": [
+            {
+              "seconds": 0.003482,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.003871,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.003343,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 0,
+              "end": 10,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 10,
+              "end": 15,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        },
+        "local": {
+          "valid": 3,
+          "best_score": [
+            0,
+            4,
+            0,
+            0,
+            20
+          ],
+          "median_seconds": 0.003621,
+          "runs": [
+            {
+              "seconds": 0.004019,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.003386,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.003621,
+              "status": "feasible",
+              "score": [
+                0,
+                4,
+                0,
+                0,
+                20
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 0,
+              "end": 10,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 10,
+              "end": 15,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "precedence",
+      "cranes": 1,
+      "jobs": 3,
+      "methods": {
+        "legacy": {
+          "valid": 3,
+          "best_score": [
+            18,
+            20,
+            0,
+            0,
+            16
+          ],
+          "median_seconds": 0.001439,
+          "runs": [
+            {
+              "seconds": 0.001467,
+              "status": "feasible",
+              "score": [
+                18,
+                20,
+                0,
+                0,
+                16
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 0.001422,
+              "status": "feasible",
+              "score": [
+                18,
+                20,
+                0,
+                0,
+                16
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 0.001439,
+              "status": "feasible",
+              "score": [
+                18,
+                20,
+                0,
+                0,
+                16
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 8,
+              "end": 18,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 18,
+              "end": 28,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        },
+        "global": {
+          "valid": 3,
+          "best_score": [
+            18,
+            20,
+            0,
+            0,
+            16
+          ],
+          "median_seconds": 0.001513,
+          "runs": [
+            {
+              "seconds": 0.001557,
+              "status": "feasible",
+              "score": [
+                18,
+                20,
+                0,
+                0,
+                16
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.001513,
+              "status": "feasible",
+              "score": [
+                18,
+                20,
+                0,
+                0,
+                16
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.001429,
+              "status": "feasible",
+              "score": [
+                18,
+                20,
+                0,
+                0,
+                16
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 8,
+              "end": 18,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 18,
+              "end": 28,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        },
+        "local": {
+          "valid": 3,
+          "best_score": [
+            18,
+            20,
+            0,
+            0,
+            16
+          ],
+          "median_seconds": 0.001479,
+          "runs": [
+            {
+              "seconds": 0.001479,
+              "status": "feasible",
+              "score": [
+                18,
+                20,
+                0,
+                0,
+                16
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.00147,
+              "status": "feasible",
+              "score": [
+                18,
+                20,
+                0,
+                0,
+                16
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.001485,
+              "status": "feasible",
+              "score": [
+                18,
+                20,
+                0,
+                0,
+                16
+              ],
+              "candidates": 1,
+              "cuts": 0,
+              "scope_max": 0,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "A",
+              "crane": "3",
+              "start": 8,
+              "end": 18,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "B",
+              "crane": "3",
+              "start": 18,
+              "end": 28,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "C",
+              "crane": "3",
+              "start": 35,
+              "end": 37,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "five_cranes_5_jobs",
+      "cranes": 5,
+      "jobs": 5,
+      "methods": {
+        "legacy": {
+          "valid": 3,
+          "best_score": [
+            0,
+            7,
+            14.0,
+            0,
+            11
+          ],
+          "median_seconds": 0.168663,
+          "runs": [
+            {
+              "seconds": 0.170172,
+              "status": "feasible",
+              "score": [
+                0,
+                7,
+                14.0,
+                0,
+                11
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 0.168663,
+              "status": "feasible",
+              "score": [
+                0,
+                7,
+                14.0,
+                0,
+                11
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 0.163661,
+              "status": "feasible",
+              "score": [
+                0,
+                7,
+                14.0,
+                0,
+                11
+              ],
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "A",
+              "crane": "1",
+              "start": 6,
+              "end": 10,
+              "motion": [
+                [
+                  6,
+                  7.0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  7.0,
+                  9.0,
+                  0.5,
+                  1,
+                  0
+                ],
+                [
+                  9.0,
+                  10.0,
+                  2.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "B",
+              "crane": "2",
+              "start": 4,
+              "end": 7,
+              "motion": [
+                [
+                  4,
+                  5.0,
+                  5,
+                  0,
+                  -1
+                ],
+                [
+                  5.0,
+                  6.0,
+                  4.5,
+                  -1,
+                  0
+                ],
+                [
+                  6.0,
+                  7.0,
+                  3.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "C",
+              "crane": "1",
+              "start": 10,
+              "end": 14,
+              "motion": [
+                [
+                  10,
+                  11.0,
+                  3,
+                  0,
+                  -1
+                ],
+                [
+                  11.0,
+                  13.0,
+                  2.5,
+                  -1,
+                  0
+                ],
+                [
+                  13.0,
+                  14.0,
+                  0.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "D",
+              "crane": "2",
+              "start": 8,
+              "end": 11,
+              "motion": [
+                [
+                  8,
+                  9.0,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  9.0,
+                  10.0,
+                  3.5,
+                  1,
+                  0
+                ],
+                [
+                  10.0,
+                  11.0,
+                  4.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "E",
+              "crane": "4",
+              "start": 14,
+              "end": 15,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        },
+        "global": {
+          "valid": 3,
+          "best_score": [
+            0,
+            7,
+            14.0,
+            0,
+            11
+          ],
+          "median_seconds": 0.078566,
+          "runs": [
+            {
+              "seconds": 0.078627,
+              "status": "feasible",
+              "score": [
+                0,
+                7,
+                14.0,
+                0,
+                11
+              ],
+              "candidates": 24,
+              "cuts": 23,
+              "scope_max": 20,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.078566,
+              "status": "feasible",
+              "score": [
+                0,
+                7,
+                14.0,
+                0,
+                11
+              ],
+              "candidates": 24,
+              "cuts": 23,
+              "scope_max": 20,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.078339,
+              "status": "feasible",
+              "score": [
+                0,
+                7,
+                14.0,
+                0,
+                11
+              ],
+              "candidates": 24,
+              "cuts": 23,
+              "scope_max": 20,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "2",
+              "start": 4,
+              "end": 7,
+              "motion": [
+                [
+                  4,
+                  5.0,
+                  5,
+                  0,
+                  -1
+                ],
+                [
+                  5.0,
+                  6.0,
+                  4.5,
+                  -1,
+                  0
+                ],
+                [
+                  6.0,
+                  7.0,
+                  3.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "A",
+              "crane": "1",
+              "start": 6,
+              "end": 10,
+              "motion": [
+                [
+                  6,
+                  7.0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  7.0,
+                  9.0,
+                  0.5,
+                  1,
+                  0
+                ],
+                [
+                  9.0,
+                  10.0,
+                  2.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "D",
+              "crane": "2",
+              "start": 8,
+              "end": 11,
+              "motion": [
+                [
+                  8,
+                  9.0,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  9.0,
+                  10.0,
+                  3.5,
+                  1,
+                  0
+                ],
+                [
+                  10.0,
+                  11.0,
+                  4.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "C",
+              "crane": "1",
+              "start": 10,
+              "end": 14,
+              "motion": [
+                [
+                  10,
+                  11.0,
+                  3,
+                  0,
+                  -1
+                ],
+                [
+                  11.0,
+                  13.0,
+                  2.5,
+                  -1,
+                  0
+                ],
+                [
+                  13.0,
+                  14.0,
+                  0.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "E",
+              "crane": "4",
+              "start": 14,
+              "end": 15,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        },
+        "local": {
+          "valid": 3,
+          "best_score": [
+            0,
+            7,
+            14.0,
+            0,
+            11
+          ],
+          "median_seconds": 0.00899,
+          "runs": [
+            {
+              "seconds": 0.00899,
+              "status": "feasible",
+              "score": [
+                0,
+                7,
+                14.0,
+                0,
+                11
+              ],
+              "candidates": 6,
+              "cuts": 5,
+              "scope_max": 5,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.010432,
+              "status": "feasible",
+              "score": [
+                0,
+                7,
+                14.0,
+                0,
+                11
+              ],
+              "candidates": 6,
+              "cuts": 5,
+              "scope_max": 5,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.008725,
+              "status": "feasible",
+              "score": [
+                0,
+                7,
+                14.0,
+                0,
+                11
+              ],
+              "candidates": 6,
+              "cuts": 5,
+              "scope_max": 5,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B",
+              "crane": "2",
+              "start": 4,
+              "end": 7,
+              "motion": [
+                [
+                  4,
+                  5.0,
+                  5,
+                  0,
+                  -1
+                ],
+                [
+                  5.0,
+                  6.0,
+                  4.5,
+                  -1,
+                  0
+                ],
+                [
+                  6.0,
+                  7.0,
+                  3.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "A",
+              "crane": "1",
+              "start": 6,
+              "end": 10,
+              "motion": [
+                [
+                  6,
+                  7.0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  7.0,
+                  9.0,
+                  0.5,
+                  1,
+                  0
+                ],
+                [
+                  9.0,
+                  10.0,
+                  2.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "D",
+              "crane": "2",
+              "start": 8,
+              "end": 11,
+              "motion": [
+                [
+                  8,
+                  9.0,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  9.0,
+                  10.0,
+                  3.5,
+                  1,
+                  0
+                ],
+                [
+                  10.0,
+                  11.0,
+                  4.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "C",
+              "crane": "1",
+              "start": 10,
+              "end": 14,
+              "motion": [
+                [
+                  10,
+                  11.0,
+                  3,
+                  0,
+                  -1
+                ],
+                [
+                  11.0,
+                  13.0,
+                  2.5,
+                  -1,
+                  0
+                ],
+                [
+                  13.0,
+                  14.0,
+                  0.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "E",
+              "crane": "4",
+              "start": 14,
+              "end": 15,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "five_cranes_10_jobs",
+      "cranes": 5,
+      "jobs": 10,
+      "methods": {
+        "legacy": {
+          "valid": 0,
+          "best_score": null,
+          "median_seconds": 1.000099,
+          "runs": [
+            {
+              "seconds": 1.000102,
+              "status": "timeout",
+              "score": null,
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 1.000099,
+              "status": "timeout",
+              "score": null,
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 1.000078,
+              "status": "timeout",
+              "score": null,
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            }
+          ],
+          "validated_best_schedule": []
+        },
+        "global": {
+          "valid": 0,
+          "best_score": null,
+          "median_seconds": 1.000298,
+          "runs": [
+            {
+              "seconds": 1.000332,
+              "status": "timeout",
+              "score": null,
+              "candidates": 99,
+              "cuts": 99,
+              "scope_max": 40,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 1.000298,
+              "status": "timeout",
+              "score": null,
+              "candidates": 96,
+              "cuts": 96,
+              "scope_max": 40,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 1.000066,
+              "status": "timeout",
+              "score": null,
+              "candidates": 97,
+              "cuts": 97,
+              "scope_max": 40,
+              "grid_objective_proven": false
+            }
+          ],
+          "validated_best_schedule": []
+        },
+        "local": {
+          "valid": 3,
+          "best_score": [
+            0,
+            14,
+            28.0,
+            0,
+            22
+          ],
+          "median_seconds": 0.043287,
+          "runs": [
+            {
+              "seconds": 0.043287,
+              "status": "feasible",
+              "score": [
+                0,
+                14,
+                28.0,
+                0,
+                22
+              ],
+              "candidates": 12,
+              "cuts": 11,
+              "scope_max": 5,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.045523,
+              "status": "feasible",
+              "score": [
+                0,
+                14,
+                28.0,
+                0,
+                22
+              ],
+              "candidates": 12,
+              "cuts": 11,
+              "scope_max": 5,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.043286,
+              "status": "feasible",
+              "score": [
+                0,
+                14,
+                28.0,
+                0,
+                22
+              ],
+              "candidates": 12,
+              "cuts": 11,
+              "scope_max": 5,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B_1",
+              "crane": "2",
+              "start": 4,
+              "end": 7,
+              "motion": [
+                [
+                  4,
+                  5.0,
+                  5,
+                  0,
+                  -1
+                ],
+                [
+                  5.0,
+                  6.0,
+                  4.5,
+                  -1,
+                  0
+                ],
+                [
+                  6.0,
+                  7.0,
+                  3.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "A_1",
+              "crane": "1",
+              "start": 6,
+              "end": 10,
+              "motion": [
+                [
+                  6,
+                  7.0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  7.0,
+                  9.0,
+                  0.5,
+                  1,
+                  0
+                ],
+                [
+                  9.0,
+                  10.0,
+                  2.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "D_1",
+              "crane": "2",
+              "start": 8,
+              "end": 11,
+              "motion": [
+                [
+                  8,
+                  9.0,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  9.0,
+                  10.0,
+                  3.5,
+                  1,
+                  0
+                ],
+                [
+                  10.0,
+                  11.0,
+                  4.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "C_1",
+              "crane": "1",
+              "start": 10,
+              "end": 14,
+              "motion": [
+                [
+                  10,
+                  11.0,
+                  3,
+                  0,
+                  -1
+                ],
+                [
+                  11.0,
+                  13.0,
+                  2.5,
+                  -1,
+                  0
+                ],
+                [
+                  13.0,
+                  14.0,
+                  0.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "E_1",
+              "crane": "4",
+              "start": 14,
+              "end": 15,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "B_2",
+              "crane": "2",
+              "start": 24,
+              "end": 27,
+              "motion": [
+                [
+                  24,
+                  25.0,
+                  5,
+                  0,
+                  -1
+                ],
+                [
+                  25.0,
+                  26.0,
+                  4.5,
+                  -1,
+                  0
+                ],
+                [
+                  26.0,
+                  27.0,
+                  3.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "A_2",
+              "crane": "1",
+              "start": 26,
+              "end": 30,
+              "motion": [
+                [
+                  26,
+                  27.0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.0,
+                  29.0,
+                  0.5,
+                  1,
+                  0
+                ],
+                [
+                  29.0,
+                  30.0,
+                  2.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "D_2",
+              "crane": "2",
+              "start": 28,
+              "end": 31,
+              "motion": [
+                [
+                  28,
+                  29.0,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  29.0,
+                  30.0,
+                  3.5,
+                  1,
+                  0
+                ],
+                [
+                  30.0,
+                  31.0,
+                  4.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "C_2",
+              "crane": "1",
+              "start": 30,
+              "end": 34,
+              "motion": [
+                [
+                  30,
+                  31.0,
+                  3,
+                  0,
+                  -1
+                ],
+                [
+                  31.0,
+                  33.0,
+                  2.5,
+                  -1,
+                  0
+                ],
+                [
+                  33.0,
+                  34.0,
+                  0.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "E_2",
+              "crane": "4",
+              "start": 34,
+              "end": 35,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "five_cranes_15_jobs",
+      "cranes": 5,
+      "jobs": 15,
+      "methods": {
+        "legacy": {
+          "valid": 0,
+          "best_score": null,
+          "median_seconds": 1.000027,
+          "runs": [
+            {
+              "seconds": 1.000057,
+              "status": "timeout",
+              "score": null,
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 1.000027,
+              "status": "timeout",
+              "score": null,
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 1.000012,
+              "status": "timeout",
+              "score": null,
+              "candidates": null,
+              "cuts": null,
+              "scope_max": null,
+              "grid_objective_proven": false
+            }
+          ],
+          "validated_best_schedule": []
+        },
+        "global": {
+          "valid": 0,
+          "best_score": null,
+          "median_seconds": 1.000446,
+          "runs": [
+            {
+              "seconds": 1.000446,
+              "status": "timeout",
+              "score": null,
+              "candidates": 75,
+              "cuts": 75,
+              "scope_max": 60,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 1.000208,
+              "status": "timeout",
+              "score": null,
+              "candidates": 78,
+              "cuts": 78,
+              "scope_max": 60,
+              "grid_objective_proven": false
+            },
+            {
+              "seconds": 1.000768,
+              "status": "timeout",
+              "score": null,
+              "candidates": 77,
+              "cuts": 77,
+              "scope_max": 60,
+              "grid_objective_proven": false
+            }
+          ],
+          "validated_best_schedule": []
+        },
+        "local": {
+          "valid": 3,
+          "best_score": [
+            0,
+            21,
+            42.0,
+            0,
+            33
+          ],
+          "median_seconds": 0.110658,
+          "runs": [
+            {
+              "seconds": 0.123957,
+              "status": "feasible",
+              "score": [
+                0,
+                21,
+                42.0,
+                0,
+                33
+              ],
+              "candidates": 18,
+              "cuts": 17,
+              "scope_max": 5,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.110658,
+              "status": "feasible",
+              "score": [
+                0,
+                21,
+                42.0,
+                0,
+                33
+              ],
+              "candidates": 18,
+              "cuts": 17,
+              "scope_max": 5,
+              "grid_objective_proven": true
+            },
+            {
+              "seconds": 0.105685,
+              "status": "feasible",
+              "score": [
+                0,
+                21,
+                42.0,
+                0,
+                33
+              ],
+              "candidates": 18,
+              "cuts": 17,
+              "scope_max": 5,
+              "grid_objective_proven": true
+            }
+          ],
+          "validated_best_schedule": [
+            {
+              "task": "B_1",
+              "crane": "2",
+              "start": 4,
+              "end": 7,
+              "motion": [
+                [
+                  4,
+                  5.0,
+                  5,
+                  0,
+                  -1
+                ],
+                [
+                  5.0,
+                  6.0,
+                  4.5,
+                  -1,
+                  0
+                ],
+                [
+                  6.0,
+                  7.0,
+                  3.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "A_1",
+              "crane": "1",
+              "start": 6,
+              "end": 10,
+              "motion": [
+                [
+                  6,
+                  7.0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  7.0,
+                  9.0,
+                  0.5,
+                  1,
+                  0
+                ],
+                [
+                  9.0,
+                  10.0,
+                  2.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "D_1",
+              "crane": "2",
+              "start": 8,
+              "end": 11,
+              "motion": [
+                [
+                  8,
+                  9.0,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  9.0,
+                  10.0,
+                  3.5,
+                  1,
+                  0
+                ],
+                [
+                  10.0,
+                  11.0,
+                  4.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "C_1",
+              "crane": "1",
+              "start": 10,
+              "end": 14,
+              "motion": [
+                [
+                  10,
+                  11.0,
+                  3,
+                  0,
+                  -1
+                ],
+                [
+                  11.0,
+                  13.0,
+                  2.5,
+                  -1,
+                  0
+                ],
+                [
+                  13.0,
+                  14.0,
+                  0.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "E_1",
+              "crane": "4",
+              "start": 14,
+              "end": 15,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "B_2",
+              "crane": "2",
+              "start": 24,
+              "end": 27,
+              "motion": [
+                [
+                  24,
+                  25.0,
+                  5,
+                  0,
+                  -1
+                ],
+                [
+                  25.0,
+                  26.0,
+                  4.5,
+                  -1,
+                  0
+                ],
+                [
+                  26.0,
+                  27.0,
+                  3.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "A_2",
+              "crane": "1",
+              "start": 26,
+              "end": 30,
+              "motion": [
+                [
+                  26,
+                  27.0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.0,
+                  29.0,
+                  0.5,
+                  1,
+                  0
+                ],
+                [
+                  29.0,
+                  30.0,
+                  2.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "D_2",
+              "crane": "2",
+              "start": 28,
+              "end": 31,
+              "motion": [
+                [
+                  28,
+                  29.0,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  29.0,
+                  30.0,
+                  3.5,
+                  1,
+                  0
+                ],
+                [
+                  30.0,
+                  31.0,
+                  4.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "C_2",
+              "crane": "1",
+              "start": 30,
+              "end": 34,
+              "motion": [
+                [
+                  30,
+                  31.0,
+                  3,
+                  0,
+                  -1
+                ],
+                [
+                  31.0,
+                  33.0,
+                  2.5,
+                  -1,
+                  0
+                ],
+                [
+                  33.0,
+                  34.0,
+                  0.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "E_2",
+              "crane": "4",
+              "start": 34,
+              "end": 35,
+              "motion": [],
+              "moving": 0
+            },
+            {
+              "task": "B_3",
+              "crane": "2",
+              "start": 44,
+              "end": 47,
+              "motion": [
+                [
+                  44,
+                  45.0,
+                  5,
+                  0,
+                  -1
+                ],
+                [
+                  45.0,
+                  46.0,
+                  4.5,
+                  -1,
+                  0
+                ],
+                [
+                  46.0,
+                  47.0,
+                  3.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "A_3",
+              "crane": "1",
+              "start": 46,
+              "end": 50,
+              "motion": [
+                [
+                  46,
+                  47.0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  47.0,
+                  49.0,
+                  0.5,
+                  1,
+                  0
+                ],
+                [
+                  49.0,
+                  50.0,
+                  2.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "D_3",
+              "crane": "2",
+              "start": 48,
+              "end": 51,
+              "motion": [
+                [
+                  48,
+                  49.0,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  49.0,
+                  50.0,
+                  3.5,
+                  1,
+                  0
+                ],
+                [
+                  50.0,
+                  51.0,
+                  4.5,
+                  1,
+                  -1
+                ]
+              ],
+              "moving": 3.0
+            },
+            {
+              "task": "C_3",
+              "crane": "1",
+              "start": 50,
+              "end": 54,
+              "motion": [
+                [
+                  50,
+                  51.0,
+                  3,
+                  0,
+                  -1
+                ],
+                [
+                  51.0,
+                  53.0,
+                  2.5,
+                  -1,
+                  0
+                ],
+                [
+                  53.0,
+                  54.0,
+                  0.5,
+                  -1,
+                  1
+                ]
+              ],
+              "moving": 4.0
+            },
+            {
+              "task": "E_3",
+              "crane": "4",
+              "start": 54,
+              "end": 55,
+              "motion": [],
+              "moving": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
