@@ -173,7 +173,11 @@ def main():
     parser.add_argument("--output-dir",type=Path,required=True)
     parser.add_argument("--motion-evaluations",type=int,default=45)
     parser.add_argument("--audit-only",action="store_true")
+    parser.add_argument("--require-complete",action="store_true",
+                        help="验收时，存在任何未派任务即返回失败")
     args = parser.parse_args()
+    if args.require_complete and not args.audit_only:
+        parser.error("--require-complete requires --audit-only")
     if args.audit_only:
         p,s = read(args.output_dir/"production.json"),read(args.output_dir/"site.json")
         nominal = read(args.plan_input)
@@ -182,6 +186,8 @@ def main():
             file = args.output_dir/(name+".json")
             check = verify_saved(s,h,r,f,file)
             audit_days(nominal,branch,p,read(file))
+            if args.require_complete and check["missing"]:
+                raise ValueError(f"{name}: {check['missing']} lifts are not assigned")
             print(branch["anchor"],name,check,flush=True)
     else:
         if args.source is None or args.source.resolve() == args.output_dir.resolve():

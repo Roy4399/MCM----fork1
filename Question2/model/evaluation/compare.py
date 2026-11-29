@@ -28,11 +28,13 @@ def paired_differences(rows,labels,seed,repeats=1000):
     for label in labels[1:]:
         comparison={}
         for field in ('wait_total','wait_mean','wait_p95','target_wait','other_wait','late_rate',
-                      'empty_seconds','move_seconds','repair_seconds','decision_seconds','modeled_breaks'):
+                      'post_drop','wait_both_ends','empty_seconds','move_seconds','repair_seconds',
+                      'decision_seconds','cast_gap_count','cast_gap_seconds',
+                      'modeled_breaks','modeled_break_seconds'):
             dates=defaultdict(list)
             for (date,_),pair in tables.items():
                 if label in pair and labels[0] in pair:
-                    a,b=pair[labels[0]][field],pair[label][field]
+                    a,b=pair[labels[0]].get(field),pair[label].get(field)
                     if a is not None and b is not None:
                         dates[date].append(b-a)
             delta=[fmean(v) for v in dates.values()]

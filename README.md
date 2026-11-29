@@ -1,10 +1,18 @@
-# 三问如何运行
+# 炼钢厂钢包周转与排产优化
 
-仓库保留 `Question1`、`Question2`、`Question3` 三个独立目录；在相应目录里运行原有入口。根目录的 `main.py` 仍用于读取和查看公共输入。全周期班表与题间回放见 [复现说明](repro/README.md)。
+根目录 `main.py` 仍用于演示公共输入。三个问题各自运行；统一入口只复现并汇总日志。安装依赖和运行步骤见 [复现说明](repro/README.md)。
+
+| 问题 | 主线 | 入口 |
+|---|---|---|
+| 一：时间给定 | 按匀速排班，保证供钢接续、工位容量和车距，先减待吊、再减行车移动。 | `Question1` 原三个小算例；全周期复核用 `runner.day_lock_delivery`。 |
+| 二：工序波动 | 依据当前工序进度、行车分档运动选择提前待命或改派，用相同随机工时比较策略。 | `Question2` 原三个实验：发车时机、评价范围、运动估时。 |
+| 三：设备故障 | 从正常排程快照开始，保留已承诺动作，比较原序顺延、空档回填、有限换序和扩窗。 | `Question3` 原三个实验：恢复策略、窗口选择、邻车影响。 |
+
+三问共用工艺先后、车辆资格、工位占用和共轨安全原则。第二、三问在各自场景下重新派车和验收，有各自的样本输入。
 
 # 问题一 · 钢包吊运与共轨行车调度
 
-进入 `Question1` 目录，使用 Python 3.10+。所有命令从该目录执行。
+进入 `Question1` 目录，推荐 Python 3.12。以下命令从该目录执行。
 
 ```bash
 python -m pip install -r requirements.txt
@@ -28,7 +36,7 @@ python -m runner.experiment_3_local
 | runner/ | 三个独立入口依次为规则基线、联合优化、局部 DP 对照。 |
 | tests/test_model.py | 文档手算、非法输入、轨道与容量边界、多车同时分配和算法交叉核验。 |
 
-全周期版本增加 `runner.plan_only_scenario_one`、`runner.day_lock_delivery` 和对应模型，保留原来的三个小算例。小算例的 `joint` 仍默认使用 HiGHS，也可选 `backend="cp_sat"`。两套日期参照的班表在 `Question1/data/day_lock_cases.zip`，详见复现说明。
+全周期使用 `runner.plan_only_scenario_one` 和 `runner.day_lock_delivery`；原有小算例继续用 HiGHS 求解。两套日期参照的班表在 `Question1/data/day_lock_cases.zip`。
 
 ## 接口与口径
 
@@ -44,7 +52,7 @@ optimal 表示该搜索范围内两个目标都已证最优，feasible 表示有
 
 五台行车中前两台执行三项任务，后三台驻车。基线总待吊 6、空驶 3；联合解总待吊 2、空驶 1。局部 DP 固定原方案出窗位置，得到总待吊 2、空驶 3。三者带包均为 5，最小间距均为 2。联合解落包后等待从 8 升至 12，不能据此推断总生产周期缩短。运行入口可看到每项起落点时刻、释放时刻、接收位预约和全部车位轨迹。
 
-此版本面向小窗口与算法核验。轨道为一维有向单位格，重包走直达路径，车辆速度一致。连续时间、车辆异速、大规模生产时窗的性能和实际收益尚未验证。
+以上是小窗口算法核验。全周期班表使用同题的固定日期和匀速假设，单独复核。
 
 # 问题二 · 工序波动下的钢包派车与提前待命
 
@@ -117,6 +125,8 @@ python -m runner.experiment_3_motion --case holdout --world measured --output re
 
 `results/*_five_heats.json` 保存全部三组的 12 段样本结果和轨迹。每条 `lifts` 给出炉段、车号（1 至 5）、可吊/到位/起吊/落包时间。`results/*_holdout.json` 保存四个留出日期用实绩处理工时的配对回放，`results/timing_validation*.json` 保存不同分位数在验证集上的结果。计算耗时会随机器和负载变化。
 
+仓库原有 `results/` 为历史输出。本版新生成的报表区分 `cast_gap_count/seconds`（同浇次模拟接续总空档）与 `modeled_breaks/modeled_break_seconds`（本次供包晚到额外造成的模拟空档）。`wait_both_ends` 为待吊与落包后等待之和。备包迟到率保持原口径，真实断浇仍记为未观测。
+
 ### 本次 5 炉 12 段验收结果
 
 同一工时场景，备包率分母为 5 次终段交付。表中待吊为每段平均值。
@@ -136,9 +146,8 @@ python -m runner.experiment_3_motion --case holdout --world measured --output re
 效果随窗口改变。10 月 11 日留出窗口使用实绩工时，目标包策略和全批策略的平均待吊分别为 112.01 秒和 755.21 秒，备包迟到率分别为 0% 和 40%。这组实验每个首步仅抽两组预测工时，供钢风险阈值未设定。10 月 9 日窗口两种评价范围的 5 次备包交付均迟到；每行结果还列出给定该次可吊时刻后已无法挽回的任务。真实生产收益需要现场参数和更完整的占用记录再验证。
 # 问题三 · 钢包吊运故障恢复调度
 
-Python 3.10+，仅使用标准库。解压后在包含 model 和 runner 的目录运行。
+Python 3.10+，仅使用标准库。在 `Question3` 目录运行。
 
-默认三个入口仍使用原求解器。要对照局部轨迹冲突剪枝，先在 `Question3` 安装 `requirements.txt`，再运行 `python -m runner.conflict_benchmark`。也可在调用 `recover` 时显式选择 `backend="conflict_cp"`。该后端保持原车号，当前仍无法接管在途行车或自动继承第一问的空车让路动作。
 
 ```bash
 python -m unittest discover -s tests -v

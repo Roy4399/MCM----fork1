@@ -59,17 +59,34 @@ def audit(s):
     return gap
 
 
+# 作用：把同浇次的模拟接续空档与本次供包晚到额外增加的空档分开。
+# 参数：s 为完整回放终态，finals 为各炉终段任务。
+# 返回：两个按同一接续顺序排列的秒数列表；无可核对接续时均为空。
+def casting_gaps(s, finals):
+    total, supply = [], []
+    for job in finals:
+        if not job.cast or not job.cast_prev:
+            continue
+        prev = s.jobs[job.cast_prev]
+        if prev.cast != job.cast or prev.cast_sequence + 1 != job.cast_sequence:
+            continue
+        prev_end = s.casts[prev.key] + prev.cast_time
+        total.append(max(0., s.casts[job.key] - prev_end))
+        supply.append(max(0., s.drop[job.key] - max(prev_end, job.due)))
+    return total, supply
+
+
 # 作用：汇总包等车、车等包、接收位等待、连铸风险与轨道运行指标。
 # 参数：s 为通过审计的完整终态，target 为选作展示的目标任务编号。
-# 返回：指标字典，时间单位秒，概率为 0～1，无可核对交接时断浇数为 None。
+# 返回：指标字典，时间单位秒；无可核对交接时接续空档指标为 None。
 def metrics(s, target):
     gap = audit(s)
     waits = {k:s.pick[k]-s.ready[k] for k in s.jobs}
     finals = [j for j in s.plant.jobs if j.key not in s.child and j.cast_time>0]
     late = [max(0,s.drop[j.key]-j.due) for j in finals]
-    linked = [j for j in finals if j.cast and j.cast_prev and s.jobs[j.cast_prev].cast==j.cast
-              and j.cast_sequence==s.jobs[j.cast_prev].cast_sequence+1]
-    gaps = [max(0,s.drop[j.key]-(s.casts[j.cast_prev]+s.jobs[j.cast_prev].cast_time)) for j in linked]
+    gaps, supply_gaps = casting_gaps(s, finals)
+    post_drop = sum(max(0., (s.starts[s.child[k].key] if k in s.child else s.casts[k])-v)
+                    for k,v in s.drop.items())
     unavoidable=[]
     for j in finals:
         leg=template(s.plant.rail,s.plant.locations[j.source],s.plant.locations[j.dest],j.load)
@@ -81,11 +98,14 @@ def metrics(s, target):
                 wait_p95=quantile(list(waits.values()),.95),target_wait=waits[target],
                 other_wait=sum(v for k,v in waits.items() if k!=target),
                 car_wait=sum(max(0,s.ready[k]-s.arrival[k]) for k in waits),
-                post_drop=sum((s.starts[s.child[k].key] if k in s.child else s.casts[k])-v
-                              for k,v in s.drop.items()),late_count=sum(x>EPS for x in late),
+                post_drop=post_drop,wait_both_ends=sum(waits.values())+post_drop,
+                late_count=sum(x>EPS for x in late),
                 cast_deliveries=len(late),late_rate=fmean(x>EPS for x in late) if late else None,
                 late_seconds=sum(late),linked_handoffs=len(gaps),
-                modeled_breaks=sum(x>EPS for x in gaps) if gaps else None,
+                cast_gap_count=sum(x>EPS for x in gaps) if gaps else None,
+                cast_gap_seconds=sum(gaps) if gaps else None,
+                modeled_breaks=sum(x>EPS for x in supply_gaps) if supply_gaps else None,
+                modeled_break_seconds=sum(supply_gaps) if supply_gaps else None,
                 observed_breaks=None,empty_seconds=sum(b-a for _,_,l,a,b in s.logs if l!='loaded'),
                 move_seconds=moved,conditional_unavoidable_jobs=unavoidable,
                 crane_reserved_seconds=sum(b-s.dispatch_at[k] for k,b in s.drop.items()),
